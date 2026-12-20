@@ -1,0 +1,26 @@
+{
+  "name": "capability-map",
+  "title": "Sales Transformation Capability Map",
+  "description": "Business drivers behind the programme, the capabilities that serve them, and the Salesforce products positioned to deliver each capability.",
+  "logo": "Acme Corp",
+  "key": [
+    {"icon": {"label": "S", "color": "teal"}, "text": "Sales Cloud"},
+    {"icon": {"label": "D", "color": "dark"}, "text": "Data 360"},
+    {"icon": {"label": "AI", "color": "navy"}, "text": "Agentforce"}
+  ],
+  "elements": [
+    {"type": "container", "title": "Business Drivers", "layout": "row", "x": 0, "y": 0, "children": [
+      {"title": "Revenue Growth", "w": 250}, {"title": "Shorter Sales Cycle", "w": 250}, {"title": "Forecast Accuracy", "w": 250}, {"title": "Seller Productivity", "w": 250}]},
+    {"type": "container", "title": "Business Capabilities", "layout": "row", "x": 0, "y": 220, "children": [
+      {"title": "Lead Management", "w": 250, "attributes": ["Capture", "Scoring", "Routing"]},
+      {"title": "Opportunity Management", "w": 250, "attributes": ["Stages", "Products and pricing"]},
+      {"title": "Forecasting", "w": 250, "attributes": ["Pipeline roll-up", "Adjustments"]},
+      {"title": "Guided Selling", "w": 250, "attributes": ["Next best action", "Email drafting"]}]},
+    {"type": "container", "title": "Salesforce Products", "layout": "row", "x": 0, "y": 520, "attributes": ["Single customer view", "Shared security model"], "attributesWidth": 230,
+     "footer": "Platform Services", "footerIcons": [{"label": "F", "color": "purple"}, {"label": "R", "color": "navy"}],
+     "children": [
+      {"title": "Sales Cloud", "icon": {"label": "S", "color": "teal"}, "attributes": ["Leads", "Opportunities", "Forecasts"], "w": 240},
+      {"title": "Data 360", "icon": {"label": "D", "color": "dark"}, "attributes": ["Unified profile", "Engagement data"], "w": 240},
+      {"title": "Agentforce", "icon": {"label": "AI", "color": "navy"}, "attributes": ["Sales agents"], "w": 240}]}
+  ]
+}

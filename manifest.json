@@ -78,6 +78,11 @@
       "name": "lwc-component-design",
       "description": "Design Lightning Web Components with the grain of the framework — minimal @api surface, correct reactivity (reassign not mutate, getters not stored derived state), @wire vs imperative Apex, lifecycle hooks, data-down/events-up, and composition with slots and child components",
       "path": "skills/lwc-component-design/SKILL.md"
+    },
+    {
+      "name": "salesforce-diagrams",
+      "description": "Design and draw Salesforce architecture diagrams to the Salesforce Architects standard — capability maps, system landscapes, solution architectures, process flows, roadmaps and ERDs — with header, key, cards and connectors, exported as draw.io, SVG, PNG, JPG, PDF or Mermaid",
+      "path": "skills/salesforce-diagrams/SKILL.md"
     }
   ]
 }

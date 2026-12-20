@@ -1,0 +1,25 @@
+{
+  "name": "process-flow",
+  "title": "Order Status Update via Platform Events",
+  "description": "How an order status change in the ERP reaches Salesforce asynchronously. Steps are numbered in time order; solid lines publish, dashed lines subscribe.",
+  "key": [
+    {"line": "solid", "arrow": "end", "text": "Publish / request"},
+    {"line": "dashed", "arrow": "end", "text": "Subscribe / response"},
+    {"step": 1, "text": "Step order"}
+  ],
+  "elements": [
+    {"id": "erp", "title": "ERP", "external": true, "icon": {"label": "ERP", "color": "red"}, "attributes": ["Order fulfilment"], "x": 0, "y": 0, "h": 420},
+    {"id": "mule", "title": "MuleSoft", "icon": {"label": "M", "color": "blue"}, "attributes": ["Order System API"], "x": 440, "y": 0},
+    {"type": "container", "id": "sf", "title": "Salesforce Platform", "icon": {"label": "SF", "color": "blue"}, "layout": "column", "x": 900, "y": 0,
+     "children": [
+       {"id": "bus", "title": "Event Bus", "attributes": ["Order_Status__e"]},
+       {"id": "flow", "title": "Platform Event-Triggered Flow", "attributes": ["Updates Order", "Notifies owner"]}
+     ]}
+  ],
+  "connectors": [
+    {"from": "erp", "to": "mule", "step": 1, "label": "Status changed", "fromOffset": 0.25, "toOffset": 0.5},
+    {"from": "mule", "to": "bus", "step": 2, "label": "Publish event"},
+    {"from": "bus", "to": "flow", "step": 3, "style": "dashed"},
+    {"from": "flow", "to": "erp", "step": 4, "label": "Ack (REST)", "style": "dashed", "fromSide": "left", "toSide": "right", "toOffset": 0.8}
+  ]
+}

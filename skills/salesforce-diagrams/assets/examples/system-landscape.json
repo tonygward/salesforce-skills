@@ -1,0 +1,41 @@
+{
+  "name": "system-landscape",
+  "title": "B2C Retail System Landscape",
+  "description": "Salesforce products and external systems in a B2C commerce and marketing implementation, and which of them exchange data. Integration detail is in the solution architecture.",
+  "key": [
+    {"icon": {"label": "CO", "color": "teal"}, "text": "Commerce"},
+    {"icon": {"label": "MC", "color": "orange"}, "text": "Marketing"},
+    {"icon": {"label": "SV", "color": "magenta"}, "text": "Service"},
+    {"icon": {"label": "D", "color": "dark"}, "text": "Data 360"},
+    {"swatch": {"fill": "#FFFFFF"}, "text": "Salesforce system"},
+    {"swatch": {"fill": "#D8DDE6"}, "text": "External system"},
+    {"line": "solid", "arrow": "both", "text": "Data exchange"}
+  ],
+  "elements": [
+    {"type": "container", "id": "ext", "title": "External Systems", "layout": "column", "x": 0, "y": 0,
+     "children": [
+       {"id": "erp", "title": "ERP", "external": true, "icon": {"label": "ERP", "color": "red"}, "attributes": ["Inventory", "Supply chain"]},
+       {"id": "pay", "title": "Payments", "external": true, "icon": {"label": "$", "color": "blue"}, "attributes": ["Authorisation", "Settlement"]},
+       {"id": "dw", "title": "Data Warehouse", "external": true, "icon": {"label": "DW", "color": "navy"}, "attributes": ["Purchase history"]}
+     ]},
+    {"id": "mule", "title": "MuleSoft", "icon": {"label": "M", "color": "blue"}, "x": 420, "y": 40, "w": 360,
+     "attributes": ["Experience, process and system APIs", "API governance"], "footer": "Integrate and govern"},
+    {"id": "d360", "title": "Data 360", "icon": {"label": "D", "color": "dark"}, "x": 420, "y": 420, "w": 360,
+     "attributes": ["Unified profile", "Segmentation", "Zero-copy"], "footer": "Data ingestion"},
+    {"type": "container", "id": "sf", "title": "Salesforce Clouds", "layout": "column", "x": 880, "y": 0,
+     "children": [
+       {"id": "com", "title": "Commerce Cloud", "icon": {"label": "CO", "color": "teal"}, "attributes": ["Catalog", "Cart and checkout"]},
+       {"id": "mkt", "title": "Marketing Cloud", "icon": {"label": "MC", "color": "orange"}, "attributes": ["Journeys", "Personalisation"]},
+       {"id": "svc", "title": "Service Cloud", "icon": {"label": "SV", "color": "magenta"}, "attributes": ["Case management"]}
+     ]}
+  ],
+  "connectors": [
+    {"from": "erp", "to": "mule", "arrow": "both"},
+    {"from": "pay", "to": "mule", "arrow": "both"},
+    {"from": "dw", "to": "d360", "arrow": "end"},
+    {"from": "mule", "to": "com", "arrow": "both"},
+    {"from": "mule", "to": "svc", "arrow": "both"},
+    {"from": "d360", "to": "mkt", "arrow": "both"},
+    {"from": "d360", "to": "com", "arrow": "end"}
+  ]
+}

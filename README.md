@@ -28,6 +28,7 @@ Once installed, invoke a skill by name in your Claude Code session:
 /salesforce-primitive-obsession
 /salesforce-law-of-demeter
 /lwc-component-design
+/salesforce-diagrams
 ```
 
 ## Skills
@@ -81,6 +82,11 @@ Adapted from *Clean Code* (Robert C. Martin) — authoring skills applied as you
 
 > **Apex and LWC:** naming, comments, tests, `clean-salesforce-functions`, `salesforce-connascence`, `salesforce-design-patterns`, `salesforce-primitive-obsession`, `salesforce-law-of-demeter`, and `lwc-component-design` all apply to both Apex and LWC JavaScript. **Apex-specific:** `salesforce-solid-design` (OO class design), `clean-apex-error-handling`, `reviewing-apex`, and `generating-apex-test-httpmocks`.
 
+### Architecture Diagrams
+
+| Skill | Source | Use when |
+|---|---|---|
+| `salesforce-diagrams` | Salesforce Architects diagram standard | Drawing or reviewing any Salesforce architecture diagram — capability map, system landscape, solution architecture, process flow, roadmap or data model (ERD) — and exporting it as draw.io, SVG, PNG, JPG, PDF or Mermaid. PNG/JPG/PDF export needs a local Chrome, Chromium or Edge |
 
 ## Exercises
 

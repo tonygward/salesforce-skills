@@ -1,0 +1,26 @@
+{
+  "name": "data-model",
+  "title": "Service Cloud Data Model (Subset)",
+  "description": "Core objects used by the case handling process. Service Cloud objects are coloured; platform objects are white.",
+  "key": [
+    {"swatch": {"fill": "#F8DDE6", "stroke": "#A8456A"}, "text": "Service Cloud object"},
+    {"swatch": {"fill": "#FFFFFF", "stroke": "#000000"}, "text": "Related (platform) object"},
+    {"swatch": {"fill": "#F8DDE6", "stroke": "#A8456A", "border": "dashed"}, "text": "Record type"}
+  ],
+  "elements": [
+    {"type": "entity", "id": "acc", "title": "Account", "apiName": "Account", "variant": "related", "attributes": ["# Account Number", "• Name"], "x": 0, "y": 0, "w": 260},
+    {"type": "entity", "id": "con", "title": "Contact", "apiName": "Contact", "variant": "related", "attributes": ["# Email", "• Name"], "x": 0, "y": 300, "w": 260},
+    {"type": "entity", "id": "case", "title": "Case", "apiName": "Case", "cloud": "service", "attributes": ["# Case Number", "• Status", "• Priority"], "x": 480, "y": 0, "w": 300,
+     "children": [
+       {"title": "Support Case", "apiName": "RT: Support", "variant": "recordtype"},
+       {"title": "Complaint", "apiName": "RT: Complaint", "variant": "recordtype"}
+     ]},
+    {"type": "entity", "id": "cc", "title": "Case Comment", "apiName": "CaseComment", "cloud": "service", "attributes": ["• Body"], "x": 1000, "y": 0, "w": 260}
+  ],
+  "connectors": [
+    {"from": "con", "to": "acc", "fromEnd": "zero_or_many", "toEnd": "one_and_only_one", "fromLabel": "works for", "toLabel": "employs"},
+    {"from": "case", "to": "acc", "fromEnd": "zero_or_many", "toEnd": "zero_or_one", "fromLabel": "raised by", "color": "#A8456A"},
+    {"from": "cc", "to": "case", "fromEnd": "zero_or_many", "toEnd": "parent", "fromLabel": "part of", "color": "#A8456A"},
+    {"from": "case", "to": "case", "fromEnd": "zero_or_many", "toEnd": "zero_or_one", "label": "parent case", "color": "#A8456A"}
+  ]
+}

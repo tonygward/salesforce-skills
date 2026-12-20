@@ -1,0 +1,19 @@
+{
+  "name": "roadmap",
+  "title": "Service Transformation Capability Roadmap",
+  "description": "Order and timing of the service capabilities planned for next year, with their dependencies and the business value each one supports.",
+  "key": [
+    {"icon": {"label": "€", "color": "purple"}, "text": "Cost reduction"},
+    {"icon": {"label": "♥", "color": "magenta"}, "text": "Customer satisfaction"},
+    {"icon": {"label": "AI", "color": "navy"}, "text": "Agentforce"}
+  ],
+  "elements": [
+    {"type": "timeline", "id": "tl", "periods": ["Q1 Jan–Mar", "Q2 Apr–Jun", "Q3 Jul–Sep", "Q4 Oct–Dec"], "lanes": ["Service", "Self-Service"],
+     "items": [
+       {"id": "omni", "lane": "Service", "start": 0, "end": 1.5, "title": "Omni-Channel Routing", "attributes": ["Jan 15 – May 10", "Dependencies: none"], "footerIcons": [{"label": "€", "color": "purple"}]},
+       {"id": "know", "lane": "Service", "start": 1.2, "end": 2.6, "title": "Knowledge", "attributes": ["Apr 10 – Aug 15", "Dependencies: none"], "footerIcons": [{"label": "♥", "color": "magenta"}]},
+       {"id": "agent", "lane": "Self-Service", "start": 2.5, "end": 4, "title": "Service Agent", "attributes": ["Jul 15 – Dec 15", "Dependencies: Knowledge, Omni-Channel"], "footerIcons": [{"label": "AI", "color": "navy"}, {"label": "€", "color": "purple"}]},
+       {"id": "portal", "lane": "Self-Service", "start": 0.5, "end": 2.2, "title": "Help Center", "attributes": ["Feb 15 – Jul 20", "Dependencies: none"], "footerIcons": [{"label": "♥", "color": "magenta"}]}
+     ]}
+  ]
+}
